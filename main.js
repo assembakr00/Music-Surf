@@ -10,10 +10,20 @@ let analyser;
 let frequencyData;
 let bass = 0;
 const audio = new Audio();
+const surfer = new Image();
+surfer.src = "assets/Surfer.png";
+let surferY = 0;
+let jumpSpeed = 0;
 
 function resize() {
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
+}
+
+function waveY(x) {
+  return canvas.height * 0.7
+    + Math.sin(x * 0.01 + Date.now() * 0.002) * 40
+    - bass * 0.4;
 }
 
 function draw() {
@@ -30,14 +40,27 @@ function draw() {
   ctx.beginPath();
   ctx.moveTo(0, canvas.height);
   for (let x = 0; x <= canvas.width; x += 8) {
-    const wave = canvas.height * 0.7
-      + Math.sin(x * 0.01 + Date.now() * 0.002) * 40
-      - bass * 0.4;
-    ctx.lineTo(x, wave);
+    ctx.lineTo(x, waveY(x));
   }
   ctx.lineTo(canvas.width, canvas.height);
   ctx.fillStyle = "#713bff";
   ctx.fill();
+
+  const surferX = canvas.width * 0.25;
+  const groundY = waveY(surferX);
+  if (jumpSpeed === 0) {
+    surferY = groundY;
+  } else {
+    surferY += jumpSpeed;
+    jumpSpeed += 0.5;
+    if (surferY > groundY) {
+      surferY = groundY;
+      jumpSpeed = 0;
+    }
+  }
+  if (surfer.complete && surfer.naturalWidth) {
+    ctx.drawImage(surfer, surferX - 60, surferY - 90, 120, 120);
+  }
 
   requestAnimationFrame(draw);
 }
@@ -63,6 +86,10 @@ startButton.addEventListener("click", () => {
   analyser.connect(audioContext.destination);
   audio.play();
   menu.hidden = true;
+});
+
+window.addEventListener("keydown", (event) => {
+  if (menu.hidden && event.code === "Space" && jumpSpeed === 0) jumpSpeed = -12;
 });
 
 window.addEventListener("resize", resize);
