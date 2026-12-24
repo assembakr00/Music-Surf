@@ -78,3 +78,50 @@ canvas {
   font-size: 28px;
   text-shadow: 2px 2px #10131a;
 }
+
+#help-open {
+  position: fixed;
+  left: 18px;
+  bottom: 14px;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: #ffffff;
+  font: inherit;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+#help-panel {
+  position: fixed;
+  left: 18px;
+  bottom: 54px;
+  z-index: 2;
+  width: 280px;
+  padding: 14px;
+  border: 2px solid #ffc4e1;
+  border-radius: 8px;
+  background: #202033;
+}
+
+#help-titlebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 22px;
+  cursor: move;
+}
+
+#help-close {
+  border: 0;
+  background: none;
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+#help-panel p {
+  margin: 12px 0 0;
+  font-size: 18px;
+  line-height: 1.3;
+}

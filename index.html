@@ -12,6 +12,7 @@
       <h1>Music Surf</h1>
       <input id="music-file" type="file" accept="audio/*" hidden>
       <label class="button" for="music-file">Choose Music</label>
+      <button id="builtin-button" class="button">Use Built-in Song</button>
       <button id="start-button" class="button" disabled>Start</button>
       <p id="music-name">No music selected</p>
       <p id="status" role="status">Choose a song to start surfing.</p>
@@ -22,6 +23,14 @@
       <p id="final-score"></p>
       <button id="restart-button" class="button">Restart</button>
     </main>
+    <button id="help-open">How to play?</button>
+    <section id="help-panel" hidden>
+      <header id="help-titlebar">
+        <span>How to play?</span>
+        <button id="help-close" aria-label="Close">×</button>
+      </header>
+      <p>Choose a song and press Start. Use Space, click, or tap to jump. Land on gentle parts of the wave and avoid the ceiling. Stay alive to grow your score.</p>
+    </section>
     <script src="main.js"></script>
   </body>
 </html>
