@@ -41,6 +41,11 @@ canvas {
   letter-spacing: 2px;
 }
 
+.menu p {
+  margin: 0;
+  font-size: 20px;
+}
+
 .button {
   min-width: 180px;
   box-sizing: border-box;
@@ -63,4 +68,13 @@ canvas {
 #music-name {
   margin: 0;
   font-size: 20px;
+}
+
+#score {
+  position: fixed;
+  top: 20px;
+  left: 24px;
+  margin: 0;
+  font-size: 28px;
+  text-shadow: 2px 2px #10131a;
 }
