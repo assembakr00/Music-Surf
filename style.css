@@ -23,12 +23,17 @@ canvas {
 .menu {
   position: fixed;
   inset: 0;
+  pointer-events: none;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 16px;
   text-align: center;
+}
+
+.menu > * {
+  pointer-events: auto;
 }
 
 .menu[hidden] {

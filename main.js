@@ -50,10 +50,67 @@ const backgroundArt = [
   image.src = path;
   return image;
 });
+const artThoughts = [
+  "*CLANG*",
+  ".... i cant talk",
+  "i got no presents am broke",
+  "*glow* am shiny!!"
+];
+let hoveredArt = -1;
+let thoughtArt = -1;
+let thoughtTime = 0;
+
 function resize() {
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
   if (!playing) surferX = canvas.width * 0.25;
+}
+
+function artBoxes() {
+  return [
+    { x: canvas.width * 0.08, y: canvas.height * 0.2, size: 60 },
+    { x: canvas.width * 0.8, y: canvas.height * 0.18, size: 85 },
+    { x: canvas.width * 0.82, y: canvas.height * 0.42, size: 90 },
+    { x: canvas.width * 0.05, y: canvas.height * 0.4, size: 100 }
+  ];
+}
+
+function artAt(x, y) {
+  const boxes = artBoxes();
+  for (let i = 0; i < boxes.length; i++) {
+    const box = boxes[i];
+    if (x >= box.x && x <= box.x + box.size && y >= box.y && y <= box.y + box.size) return i;
+  }
+  return -1;
+}
+
+function artAtPointer(event) {
+  const bounds = canvas.getBoundingClientRect();
+  const x = (event.clientX - bounds.left) * canvas.width / bounds.width;
+  const y = (event.clientY - bounds.top) * canvas.height / bounds.height;
+  return artAt(x, y);
+}
+
+function drawThought() {
+  if (thoughtTime === 0) return;
+  const box = artBoxes()[thoughtArt];
+  const text = artThoughts[thoughtArt];
+  ctx.font = "16px ThaleahFat";
+  const width = ctx.measureText(text).width + 24;
+  const x = Math.max(10, Math.min(canvas.width - width - 10, box.x + box.size / 2 - width / 2));
+  const y = Math.max(12, box.y - 55);
+  ctx.fillStyle = "#ffffff";
+  ctx.strokeStyle = "#10131a";
+  ctx.beginPath();
+  ctx.ellipse(x + width / 2, y + 20, width / 2, 20, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = "#10131a";
+  ctx.fillText(text, x + 12, y + 25);
+  ctx.beginPath();
+  ctx.arc(box.x + box.size / 2, y + 44, 4, 0, Math.PI * 2);
+  ctx.fill();
+  thoughtTime--;
 }
 
 function waveY(x) {
@@ -135,12 +192,16 @@ function draw() {
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   ctx.save();
-  ctx.globalAlpha = 0.22;
-  if (backgroundArt[0].complete && backgroundArt[0].naturalWidth) ctx.drawImage(backgroundArt[0], canvas.width * 0.08, canvas.height * 0.2, 60, 60);
-  if (backgroundArt[1].complete && backgroundArt[1].naturalWidth) ctx.drawImage(backgroundArt[1], canvas.width * 0.8, canvas.height * 0.18, 85, 85);
-  if (backgroundArt[2].complete && backgroundArt[2].naturalWidth) ctx.drawImage(backgroundArt[2], canvas.width * 0.82, canvas.height * 0.42, 90, 90);
-  if (backgroundArt[3].complete && backgroundArt[3].naturalWidth) ctx.drawImage(backgroundArt[3], canvas.width * 0.05, canvas.height * 0.4, 100, 100);
+  const boxes = artBoxes();
+  for (let i = 0; i < backgroundArt.length; i++) {
+    const box = boxes[i];
+    ctx.globalAlpha = hoveredArt === i ? 0.9 : 0.22;
+    if (backgroundArt[i].complete && backgroundArt[i].naturalWidth) {
+      ctx.drawImage(backgroundArt[i], box.x, box.y, box.size, box.size);
+    }
+  }
   ctx.restore();
+  drawThought();
 
   if (analyser) {
     analyser.getByteFrequencyData(frequencyData);
@@ -317,7 +378,19 @@ window.addEventListener("keydown", (event) => {
     surferX = Math.max(50, surferX - 24);
   }
 });
-canvas.addEventListener("pointerdown", jump);
+window.addEventListener("pointermove", (event) => {
+  hoveredArt = artAtPointer(event);
+  document.body.style.cursor = hoveredArt >= 0 ? "pointer" : "default";
+});
+window.addEventListener("click", (event) => {
+  const art = artAtPointer(event);
+  if (art < 0) return;
+  thoughtArt = art;
+  thoughtTime = 240;
+});
+canvas.addEventListener("pointerdown", (event) => {
+  if (artAtPointer(event) < 0) jump();
+});
 
 helpOpen.addEventListener("click", () => helpPanel.hidden = false);
 helpClose.addEventListener("click", () => helpPanel.hidden = true);
