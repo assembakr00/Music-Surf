@@ -10,6 +10,10 @@
     <canvas id="game"></canvas>
     <main class="menu">
       <h1>Music Surf</h1>
+      <select id="wave-mode" class="button" aria-label="Wave mode">
+        <option value="smooth">Smooth Breeze</option>
+        <option value="rough">Rough Peak</option>
+      </select>
       <input id="music-file" type="file" accept="audio/*" hidden>
       <label class="button" for="music-file">Choose Music</label>
       <button id="builtin-button" class="button">Use Built-in Song</button>
@@ -18,18 +22,31 @@
       <p id="status" role="status">Choose a song to start surfing.</p>
     </main>
     <p id="score" hidden>Score: 0</p>
+    <button id="exit-button" hidden>Exit</button>
     <main id="game-over" class="menu" hidden>
       <h1>Wipeout!</h1>
       <p id="final-score"></p>
       <button id="restart-button" class="button">Restart</button>
     </main>
     <button id="help-open">How to play?</button>
+    <button id="events-open">What gonna happen in game?</button>
     <section id="help-panel" hidden>
       <header id="help-titlebar">
         <span>How to play?</span>
         <button id="help-close" aria-label="Close">×</button>
       </header>
-      <p>Choose a song and press Start. Use Space, click, or tap to jump. Land on gentle parts of the wave and avoid the ceiling. Stay alive to grow your score.</p>
+      <p>Choose a song and press Start. Use the arrow keys or A/D to move, and Space, click, or tap to jump
+        over fins. Land on gentle parts of the wave and avoid the ceiling.
+         Stay alive to grow your score (tip:jump right before the fin)</p>
+    </section>
+    <section id="events-panel" hidden>
+      <header id="events-titlebar">
+        <span>What gonna happen in game?</span>
+        <button id="events-close" aria-label="Close">×</button>
+      </header>
+      <p>Jump over paired shark fins. Loud music can trigger
+        a short speed surge. Rough Peak makes the wave react sharply
+        to the song; Smooth Breeze stays smooth.</p>
     </section>
     <script src="main.js"></script>
   </body>
